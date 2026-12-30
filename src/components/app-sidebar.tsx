@@ -65,15 +65,15 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="p-4 gap-4">
         <div className="flex items-center gap-2.5">
-          <div className={`flex items-center justify-center w-9 h-9 rounded-lg shrink-0 overflow-hidden ${logoType === "image" && logoUrl ? "bg-transparent" : "bg-primary text-primary-foreground"}`}>
+          <div className={`flex items-center justify-center w-9 h-9 rounded-lg shrink-0 overflow-hidden ${logoType === "image" && logoUrl ? "bg-transparent" : !logoText ? "bg-white" : "bg-primary text-primary-foreground"}`}>
             <RemoteImage
               src={logoType === "image" ? logoUrl : ""}
               alt="Logo"
               className="h-9 w-auto object-contain"
-              fallback={logoText ? <span className="text-sm font-bold">{logoText}</span> : <Shield className="w-5 h-5" />}
+              fallback={logoText ? <span className="text-sm font-bold">{logoText}</span> : <img src="/logo.png" alt="One For All" className="w-full h-full object-contain" />}
             />
           </div>
-          <span className="text-base font-bold tracking-tight truncate">{appName || "NF Skills"}</span>
+          <span className="text-base font-bold tracking-tight truncate">{appName || "One For All"}</span>
         </div>
         <div className="flex items-center gap-2.5 rounded-lg border border-sidebar-border bg-background px-3 py-2">
           <div className="flex items-center justify-center w-7 h-7 rounded-md bg-primary/10 text-primary shrink-0">

@@ -51,6 +51,9 @@ export default function LoginPage() {
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
+          {!logoUrl && !logoText && !appName ? (
+            <img src="/logo-full.png" alt="One For All" className="mx-auto mb-4 w-64 rounded-2xl" />
+          ) : (
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
             <RemoteImage
               src={logoType === "image" ? logoUrl : ""}
@@ -59,6 +62,7 @@ export default function LoginPage() {
               fallback={logoText ? <span className="text-2xl font-bold text-primary">{logoText}</span> : <Shield className="w-8 h-8 text-primary" />}
             />
           </div>
+          )}
           {appName && <h1 className="text-2xl font-semibold tracking-tight">{appName}</h1>}
           <p className="text-muted-foreground mt-1">Academic & Workforce Management Platform</p>
         </div>
